@@ -27,7 +27,7 @@ That's it. On the next run, your session is remembered and already-downloaded CV
 
 ## Standalone Executable (No Python Required)
 
-Pre-built binaries for **Windows**, **macOS**, and **Linux** are published on [GitHub Releases](https://github.com/YasserLoukniti/indeedBulkResumesDownloader/releases).
+Pre-built binaries for **Windows**, **macOS**, and **Linux** are published on [GitHub Releases](https://github.com/IronClad-Consulting-Services-LLC/indeedBulkResumesDownloader/releases).
 
 | Platform | Download |
 |----------|----------|
