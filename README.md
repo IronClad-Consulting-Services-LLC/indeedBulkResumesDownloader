@@ -27,16 +27,25 @@ That's it. On the next run, your session is remembered and already-downloaded CV
 
 ## Standalone Executable (No Python Required)
 
-A pre-built executable is available in the `dist/` folder — just download and run, no Python needed.
+Pre-built binaries for **Windows**, **macOS**, and **Linux** are published on [GitHub Releases](https://github.com/YasserLoukniti/indeedBulkResumesDownloader/releases).
+
+| Platform | Download |
+|----------|----------|
+| Windows | `IndeedCVDownloader-windows.exe` |
+| macOS | `IndeedCVDownloader-macos` |
+| Linux | `IndeedCVDownloader-linux` |
 
 ### Quick Start
 
-1. Download `IndeedCVDownloader.exe` from the `dist/` folder
-2. Double-click to run
-3. Log in to your Indeed Employer account in the Chrome window that opens
-4. Choose your options in the menu and start downloading!
+1. Download the binary for your OS from the latest release
+2. (macOS/Linux) Make it executable: `chmod +x IndeedCVDownloader-*`
+3. Run it (double-click on Windows, or run from a terminal on macOS/Linux)
+4. Log in to your Indeed Employer account in the Chrome window that opens
+5. Choose your options in the menu and start downloading!
 
-> No Python, no extension, no configuration needed.
+Place `.env.config` (optional) in the **same folder** as the executable. Downloads and logs are created next to the executable.
+
+> No Python, no extension, no configuration required.
 
 ## Installation (Python)
 
@@ -58,6 +67,8 @@ pip install -r requirements.txt
 ```bash
 python indeed_downloader.py
 ```
+
+Requires **Python 3.8+** and Google Chrome installed.
 
 ### 4. (Optional) Custom configuration
 
@@ -88,56 +99,56 @@ cp .env.example .env.config
 - **Status filter** — Filter jobs by Open, Paused, or Closed
 - **Old job filter** — Jobs older than 2 years are skipped (Indeed archives data)
 - **Multi-pass fetch** — Bypasses Indeed's 3000 candidate limit using multiple sort strategies
-- **Report generation** — Creates `rapport_telechargement.txt` with stats per job
+- **Report generation** — Creates `download_report.txt` with stats per job
 
 ## Menu Walkthrough
 
 ```
 ╔════════════════════════════════════════════════════════════╗
-║         Indeed CV Downloader - Version Unifiee             ║
+║         Indeed CV Downloader - Unified Version             ║
 ╚════════════════════════════════════════════════════════════╝
 
-MODE DE TELECHARGEMENT:
-   1. Backend (API) - Plus rapide, telechargements paralleles
-   2. Frontend (Selenium) - Plus stable, clics simules
+📥 DOWNLOAD MODE:
+   1. Backend (API) - Faster, parallel downloads
+   2. Frontend (Selenium) - More stable, simulated clicks
 
-MODE DE SELECTION DES JOBS:
-   1. Job unique - Vous naviguez vers le job souhaite
-   2. Tous les jobs - Parcourt automatiquement tous les jobs
+📋 JOB SELECTION MODE:
+   1. Single job - You navigate to the desired job
+   2. All jobs - Automatically processes every job
 
-STATUT DES ANNONCES A TRAITER:
-   1. Ouvertes uniquement
-   2. Suspendues uniquement
-   3. Fermees uniquement
-   4. Ouvertes + Suspendues
-   5. Toutes
+📊 JOB STATUS TO PROCESS:
+   1. Open only (ACTIVE)
+   2. Paused only (PAUSED)
+   3. Closed only (CLOSED)
+   4. Open + Paused
+   5. All (Open + Paused + Closed)
 ```
 
 ### Example: All Jobs Mode
 
 ```
-145 jobs recuperes
+145 jobs fetched
 
-Liste des jobs:
+Job list:
 ------------------------------------------------------------
      1. [O] Business Developer
-        Date: 22-09-2025 | Candidats: 237
+        Date: 22-09-2025 | Candidates: 237
      2. [P] Data Scientist
-        Date: 01-07-2025 | Candidats: 550
+        Date: 01-07-2025 | Candidates: 550
      3. [F] Marketing Manager
-        Date: 15-06-2025 | Candidats: 120
+        Date: 15-06-2025 | Candidates: 120
 ------------------------------------------------------------
 
-JOBS DEJA PRESENTS DANS LE DOSSIER DOWNLOADS:
+JOBS ALREADY PRESENT IN THE DOWNLOADS FOLDER:
 ============================================================
    [NEW] Data Scientist
-         450 traites / 550 recuperes (+100 restants)
+         450 processed / 550 fetched (+100 remaining)
    [OK]  Marketing Manager (120/120)
 
 Options:
-   [S] SkipAll - Ignorer TOUS les jobs existants
-   [N] NewOnly - Telecharger seulement les jobs avec nouveaux candidats
-   [K] KeepAll - Telecharger quand meme tous les jobs
+   [S] SkipAll - Skip ALL existing jobs
+   [N] NewOnly - Download only jobs with new candidates
+   [K] KeepAll - Download all jobs anyway
 ```
 
 ## Configuration
@@ -158,15 +169,42 @@ DOWNLOAD_FOLDER=downloads       # Where CVs are saved
 LOG_FOLDER=logs                 # Logs and checkpoints
 ```
 
+## Building from Source
+
+Install dev dependencies (includes PyInstaller):
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+Build a standalone executable for your current platform:
+
+```bash
+python build.py
+```
+
+Output is written to `dist/IndeedCVDownloader` (or `dist/IndeedCVDownloader.exe` on Windows).
+
+### Platform notes
+
+- **Windows**: Run `IndeedCVDownloader.exe` from `dist/`
+- **macOS / Linux**: `chmod +x dist/IndeedCVDownloader` then run `./dist/IndeedCVDownloader`
+- Chrome must be installed; `chromedriver-autoinstaller` downloads a matching driver at runtime
+- On macOS, you may need to allow the unsigned binary in **System Settings → Privacy & Security**
+
+Tagged releases (`v*`) are built automatically for all three platforms via GitHub Actions (see `.github/workflows/release.yml`).
+
 ## File Structure
 
 ```
 indeed-cv-downloader/
 ├── indeed_downloader.py        # Main script (single file, everything included)
-├── dist/
-│   └── IndeedCVDownloader.exe  # Standalone executable
-├── requirements.txt            # Python dependencies
-├── .env.config                 # Configuration (optional)
+├── indeed_downloader.spec      # PyInstaller spec
+├── build.py                    # Local build wrapper
+├── requirements.txt            # Runtime dependencies
+├── requirements-dev.txt        # Build dependencies (PyInstaller)
+├── .env.example                # Configuration template
+├── .env.config                 # Your configuration (optional, not in git)
 ├── downloads/                  # Downloaded CVs, organized by job
 │   ├── Business Developer (22-09-2025)/
 │   │   ├── Jean_Dupont_20251126_154317.pdf
@@ -174,7 +212,7 @@ indeed-cv-downloader/
 │   │   ├── no_cv.txt           # Candidates without CV
 │   │   ├── stats.json          # Job download statistics
 │   │   └── checkpoint.json     # Resume state for this job
-│   └── rapport_telechargement.txt  # Global download report
+│   └── download_report.txt     # Global download report
 └── logs/
     ├── indeed_cookies.json     # Auto-saved session cookies
     └── checkpoint_unified.json # Global resume state
@@ -229,7 +267,7 @@ Pull requests welcome. For major changes, open an issue first.
 
 ### v2.5.0 (2025-11-27)
 
-- Download report generation (`rapport_telechargement.txt`)
+- Download report generation (`download_report.txt`)
 - Job completion tracking with `stats.json`
 - Archived candidates handling
 
