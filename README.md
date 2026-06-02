@@ -29,23 +29,32 @@ That's it. On the next run, your session is remembered and already-downloaded CV
 
 Pre-built binaries for **Windows**, **macOS**, and **Linux** are published on [GitHub Releases](https://github.com/IronClad-Consulting-Services-LLC/indeedBulkResumesDownloader/releases).
 
-| Platform | Download |
-|----------|----------|
-| Windows | `IndeedCVDownloader-windows.exe` |
-| macOS | `IndeedCVDownloader-macos` |
-| Linux | `IndeedCVDownloader-linux` |
+| Platform | Download | How to run |
+|----------|----------|------------|
+| Windows | `IndeedCVDownloader-windows.exe` | Double-click it |
+| macOS | `IndeedCVDownloader-macos.zip` | Unzip, then double-click **Launch IndeedCVDownloader.command** |
+| Linux | `IndeedCVDownloader-linux.tar.gz` | Extract, then `./IndeedCVDownloader-linux` |
 
-### Quick Start
+### macOS
 
-1. Download the binary for your OS from the latest release
-2. (macOS/Linux) Make it executable: `chmod +x IndeedCVDownloader-*`
-3. Run it (double-click on Windows, or run from a terminal on macOS/Linux)
-4. Log in to your Indeed Employer account in the Chrome window that opens
-5. Choose your options in the menu and start downloading!
+The macOS download is a `.zip`. Unzip it (double-click in Finder), open the folder, and **double-click `Launch IndeedCVDownloader.command`**. The first time, macOS may warn it's from an unidentified developer — click **Open** (or right-click the `.command` → **Open**, or System Settings → Privacy & Security → **Open Anyway**).
 
-Place `.env.config` (optional) in the **same folder** as the executable. Downloads and logs are created next to the executable.
+> The app is a command-line tool, so it has to run in Terminal — the `.command` launcher does that for you and clears Gatekeeper's quarantine flag automatically. To run it by hand instead: `chmod +x IndeedCVDownloader && xattr -dr com.apple.quarantine IndeedCVDownloader && ./IndeedCVDownloader`
 
-> No Python, no extension, no configuration required.
+### Windows
+
+Download `IndeedCVDownloader-windows.exe` and double-click it. If SmartScreen warns about an unknown publisher, choose **More info → Run anyway**.
+
+### Linux
+
+```bash
+tar -xzf IndeedCVDownloader-linux.tar.gz
+./IndeedCVDownloader-linux
+```
+
+Then log in to your Indeed Employer account in the Chrome window that opens and follow the menu. Google Chrome must be installed. Place `.env.config` (optional) in the **same folder** as the executable; downloads and logs are created next to it.
+
+> No Python, no configuration required.
 
 ## Installation (Python)
 
