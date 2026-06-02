@@ -256,6 +256,30 @@ Pull requests welcome. For major changes, open an issue first.
 
 ## Changelog
 
+### v4.0.1 (2026-06-02)
+
+**Improvements:**
+- macOS and Linux binaries now ship as archives (`.zip` / `.tar.gz`) that preserve the executable bit
+- macOS `.zip` bundles a double-click **Launch IndeedCVDownloader.command** that opens Terminal and clears the Gatekeeper quarantine flag automatically
+- Upgraded the GitHub Actions release pipeline to current (Node 24) action versions
+- Added per-OS (Windows / macOS / Linux) installation instructions
+
+### v4.0.0 (2026-06-02)
+
+**Breaking Changes:**
+- Interface is now **English** (previously French)
+- Targets **US (en-US)** Indeed accounts by default (API locale, date parsing, and job-status detection)
+- Download report renamed `rapport_telechargement.txt` → `download_report.txt`
+
+**New Features:**
+- **Cross-platform standalone binaries** for Windows, macOS, and Linux, built and published automatically via GitHub Actions on tagged releases
+- Runs correctly as a frozen executable — config, `downloads/`, and `logs/` resolve next to the binary
+
+**Improvements:**
+- Translated all console output, prompts, comments, docstrings, and the generated report to English
+- English month/date parsing, English job-status keywords, and matches the English "Download resume" button
+- Removed the obsolete traffic-stats workflow and snapshot history
+
 ### v3.0.0
 
 **Breaking Changes:**
