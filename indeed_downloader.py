@@ -26,8 +26,21 @@ from selenium.common.exceptions import TimeoutException, NoSuchElementException,
 import chromedriver_autoinstaller
 from tqdm import tqdm
 
+
+def _application_base_dir() -> Path:
+    """Base directory for config, downloads, and logs (next to exe when frozen)."""
+    if getattr(sys, 'frozen', False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent
+
+
+APP_BASE_DIR = _application_base_dir()
+
+if getattr(sys, 'frozen', False):
+    os.chdir(APP_BASE_DIR)
+
 # Load environment variables
-load_dotenv('.env.config')
+load_dotenv(APP_BASE_DIR / '.env.config')
 
 
 class IndeedDownloader:
